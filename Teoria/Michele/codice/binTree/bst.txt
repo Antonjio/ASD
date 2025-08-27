@@ -1,0 +1,89 @@
+TREE_SEARCH(x,k)
+1.  if x = NIL or k = x.key
+2.      return x
+3.  if k < x.key
+4.      return TREE_SEARCH(x.left,k)
+5.  else
+6.      return TREE_SEARCH(x.right,k)
+
+TREE_ITERATIVE_SEARCH(x,k)
+1.  tmp = x
+2.  while tmp ≠ NIL and k ≠ tmp.key
+3.      if k < tmp.key
+4.          tmp = tmp.left
+5.      else
+6.          tmp = tmp.right
+7.  return tmp
+
+TREE_MIN(x)
+1.  tmp = x
+2.  while tmp.left ≠ NIL
+3.      tmp = tmp.left
+4.  return tmp
+
+TREE_MAX(x)
+1.  tmp = x
+2.  while tmp.right ≠ NIL
+3.      tmp = tmp.right
+4.  return tmp
+
+TREE_SUCCESSOR(x)
+1.  if x.right ≠ NIL
+2.      return TREE_MIN(x.right)
+3.  xp = x.p
+4.  while xp ≠ NIL and x = xp.right
+5.      x = xp
+6.      xp = xp.p
+7.  return xp
+
+TREE_PREDECESSOR(x)
+1.  if x.left ≠ NIL
+2.      return TREE_MIN(x.left)
+3.  xp = x.p
+4.  while xp ≠ NIL and x = xp.left
+5.      x = xp
+6.      xp = xp.p
+7.  return xp
+
+TREE_INSERT(T,z)
+1.  x = T.root
+2.  xp = NIL
+3.  while x ≠ NIL
+4.      xp = x
+5.      if z.key < x.key
+6.          x = x.left
+7.      else
+8.          x = x.right
+9.  z.p = xp
+10. if xp = NIL
+11.     T.root = z
+12. else if z.key = xp.key
+13.     xp.left = z
+14. else
+15.     xp.right = z
+
+TREE_DELETE(T,z)
+1.  if z.left = NIL
+2.      TRANSPLANT(T,z,z.right)
+3.  else if z.right = NIL
+4.      TRANSPLANT(T,z,z.left)
+5.  else
+6.      y = TREE_MIN(z.right)   //y is the successor of z
+7.      if y ≠ z.right
+8.          TRANSPLANT(T,y,y.right)
+9.          y.right = z.right
+10.         y.right.parent = y
+11.     TRANSPLANT(T,z,y)
+12.     y.left = z.left
+13.     y.left.parent = y
+
+TRANSPLANT(T,u,v)
+1.  p = u.parent
+2.  if p = NIL
+3.      T.root = v
+4.  else if u = p.left
+5.      p.left = v
+6.  else
+7.      p.right = v
+8.  if v ≠ NIL
+9.      v.parent = p
