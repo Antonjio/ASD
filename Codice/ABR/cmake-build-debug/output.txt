@@ -1,0 +1,7 @@
+Key: 40, character: A
+Key: 30, character: B
+Key: 15, character: C
+Key: 10, character: D
+Key: 5, character: E
+Chiave del successore: 30Carattere del successore: B
+Predecessor's key: 10, predecessor's character: D
