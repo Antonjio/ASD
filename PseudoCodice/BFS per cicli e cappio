@@ -1,0 +1,36 @@
+ciclo = 0
+cappio = 0
+
+bfs(G, s)
+    for(node in G - s)
+        node.color = white
+        node.distance = inf
+        node.p = NIL
+
+    s.color = gray
+    s.distance = 0
+    s.p = nil
+
+    Q = empty
+    Q.push(s)
+
+    while( !Q.isEmpty())
+
+        node = Q.pop
+
+        for(adj_node in node.adj)
+
+            if(adj_node == node)
+                cappio++
+
+            else if(adj_node.color == white)
+
+                adj_node.color = gray
+                adj_node.distance =   node.distance + 1
+                adj_node.p = node;
+
+                Q.push(adj_node)
+            else if(adj_node == gray)
+                ciclo++
+
+        node.color = black

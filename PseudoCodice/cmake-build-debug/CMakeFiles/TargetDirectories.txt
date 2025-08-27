@@ -1,0 +1,3 @@
+/mnt/c/Users/anton/Desktop/ASD/codice/cmake-build-debug/CMakeFiles/codice.dir
+/mnt/c/Users/anton/Desktop/ASD/codice/cmake-build-debug/CMakeFiles/edit_cache.dir
+/mnt/c/Users/anton/Desktop/ASD/codice/cmake-build-debug/CMakeFiles/rebuild_cache.dir

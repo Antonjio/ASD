@@ -1,0 +1,62 @@
+/*
+ * Grafo G non orientato e pesato con nodo sorgente s
+ * che restituisce il nodo di grado massimo dell'MST
+ */
+
+ kruskal(G)
+    mst = new set()
+
+    for node in G.nodes
+        makeSet(node)
+
+    sortedEdges = sort(G.edges)
+
+    for edge in sortedEdges
+        if findSet(edge.startNode) != findSet(edge.endNode)
+            mst.add(edge)
+            union(edge.startNode, edge.endNode)
+
+
+    return mst
+
+
+ getMaxRankNode(G)
+    mst = kruskal(G)
+    mstNode = new set()
+
+    for edge in mst
+        mstNode.add(edge.startNode)
+        mstNode.add(edge.endNode)
+
+    maxRankNode = newNode()
+    maxRankNode.rank = -1
+
+    for node in mstNode
+        if node.rank > maxRankNode.rank
+            maxRankNode = node
+
+    return maxRankNode
+
+ findSet(node)
+    if node.parent != node
+        node.parent = findSet(node.parent)
+
+    return node.parent
+
+ makeSet(node)
+    node.rank = 0
+    node.parent = node
+
+ union(node1, node2)
+    node.rank = 0
+    node.parent = node
+
+    if root1 != root2
+        if root1.rank < root2.rank
+            root1.parent = root2
+        else if root1.rank > root2.rank
+            root2.paret = root1
+        else if root1.rank == root2.rank
+            root2.paret = root1
+            root1.rank += 1
+

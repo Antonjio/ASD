@@ -1,0 +1,47 @@
+prim(G, root, w)
+    for node in G.nodes
+        node.p = nil
+        node.k = inf
+
+    root.k = 0
+    root.p = NILL
+
+    q = G.nodes
+
+    while q != empty
+        node = q.popMin
+
+        for adj_node in node.adj
+            if(adj_node in q and w(node, adj_node) < adj_node.key
+                adj_node.p = node
+                adj_node.key = w(node,adj_node)
+
+bfs_visit(G, root)
+    prim(G,root)
+
+    maxHeight = 0
+
+    root.d = 0
+    root.p = NIL
+    root.color = gray
+
+    q = empty
+    q.push(root)
+
+    while q != empty
+        node = q.pop
+
+        for adj_node in node.adj
+            if(adj_node == white and node == adj_node.p)
+                adj_node.color = gray
+                adj_node.d = node.d + 1
+
+                if adj_node.d > maxHeight
+                    maxHeight = adj_node.d
+
+                q.push(adj_node)
+
+        node.color = black
+
+
+    return maxHeight

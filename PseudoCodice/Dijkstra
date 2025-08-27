@@ -1,0 +1,28 @@
+relax(node1, node2, weights):
+    if node2.d > node1.d + weights(node1, node2)
+        node2.d = node1.d + weights(node1, node2)
+        node2.predecessor = node1
+
+
+initialize_single_source(graph, source):
+    for node in (graph.nodes - source):
+        node.predecessor = NIL
+        node.d = inf
+
+    source.predecessor = NIL
+    source.d = 0
+
+dijkstra(graph, source, weights):
+    initialize_single_source(graph, source)
+
+    set = ∅
+
+    queue = graph.nodes
+
+    while queue != ∅:
+        node = queue.extract_min()
+
+        set <- set ∪ node
+
+        for adj_node in node.adj:
+            relax(node, adj_node, weights)

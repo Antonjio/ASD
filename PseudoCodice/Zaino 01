@@ -1,0 +1,22 @@
+
+
+zaino01(w,values,capacity)
+    numItem = length(values)
+
+    for i = 0 to numItems
+        table[i][0] = 0
+
+    for c to capacity
+        table[0][c] = 0
+
+    for i = 1 to numItems
+        for cap = 1 to capacity
+            if cap < w[i]
+                table[i][cap] = table[i - 1][cap]
+            else
+                prendo = values[i] + table[i-1][cap - weights[i]]
+                altrimenti = table[i-1][cap]
+
+                table[i][cap] = max(prendo, altrimenti)
+
+    return table[numItems][capacity]

@@ -1,0 +1,27 @@
+fastWay(a,t,e,x,n)
+    f1[1] = a1 + e1 1
+    f2[1] = a2 + e2 1
+
+    for j = 2 to n
+        if(f1[j-1] <= f2[j-1] + t2[j-1])
+            f1[j] = f1[j-1] + a1 , j
+            l1[j] = 1
+        else
+            f1[j] = f2[j-1] + t2[j-1] + a1 j
+            l1[j] = 2
+
+        if(f2[j-1] <= f1[j-1] + t1[j-1])
+            f2[j] = f2[j-1] + a2   j
+            l2[j] = 2
+        else
+            f2[j] = f1[j-1] + t1[j-1] + a2    j
+            l2[j] = 1
+
+    if f1[n] + x1 <= f2[n] + x2
+        fOpt = f1[n] + x1
+        lOpt = 1
+    else
+        fOpt = f2[n] + x2
+        lopt = 2
+
+    return lopt, fopt

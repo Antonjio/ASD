@@ -1,0 +1,17 @@
+
+
+Huffman(nodes):
+    size = |nodes|
+    queue = nodes
+
+    for i = 1 to size - 1:
+        z = allocate_node()
+
+        z.left = queue.extract_min()
+        z.right = queue.extract_min()
+
+        z.frequency = z.left.frequency + z.right.frequency;
+
+        queue.insert(z)
+
+    return queue.extract_min()

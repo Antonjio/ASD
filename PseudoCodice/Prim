@@ -1,0 +1,18 @@
+
+
+prim(graph, source, weights):
+    for node in graph.nodes:
+        node.key = inf
+        node.predecessor = NIL
+
+    source.key = 0
+
+    queue = graph.nodes
+
+    while queue != ∅:
+        node = queue.extract_min()
+
+        for adj_node in node.adj:
+            if adj_node ∈ queue and weights(node, adj_node) < adj_node.key:
+                adj_node.predecessor = node
+                adj_node.key = weights(node, adj_node)

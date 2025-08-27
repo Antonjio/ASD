@@ -1,0 +1,61 @@
+
+time = 0
+
+dfs(G)
+    stack = empty
+
+    for(node in G.nodes)
+        node.p = nil
+        node.distance = 0
+        node.color = white
+
+
+    for node in g.nodes
+        if node.color == white
+            dfsVisit (node,stack)
+
+
+    tG = crateTG()
+
+    sscList = []
+    while stack != empty
+        scc = empty
+        node = stack.pop
+
+        if node.color == white
+            dfsVisit2 (node, tG, scc)
+            sscList = sscList + scc
+
+    return sccList
+
+dfsVisit(node,stack)
+    node.color = gray
+
+    node.I = time + 1
+
+    for adjnode in node.adj
+        if adjnode.color == white
+            adjnode.p = node
+            dfsVisit(adjnode,stack)
+    node.color = balck
+
+    node.F = time + 1
+
+    stack.push(node)
+
+dfsVisit2(node,tG, scc)
+    node.color = gray
+    scc = scc + node
+
+    time += 1
+    node.distance = time
+
+    for adjnode in node.adj
+        if(adjnode.color == white)
+            adjnode.p = node
+            dfsVisit2(adjnode,tG,scc)
+
+
+    time += 1
+    node.distance = time
+    node.color = black

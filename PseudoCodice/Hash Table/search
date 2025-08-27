@@ -1,0 +1,20 @@
+
+
+search(hash, element)
+
+    size = length(hash)
+    i = 0
+
+
+    while i < size
+        index = h(element,i)
+
+        if hash[index] == NILL
+            return NIL
+
+        if hash[index] == element
+            return index
+
+        i++
+
+    return NIL

@@ -1,0 +1,33 @@
+
+trova il cammino minimo anche con valori negativi agli archi
+
+
+
+
+relax(nodo1, nodo2, w)
+    if(nodo1.d > nodo2 + w(nodo1,nodo2)
+        nodo1.d = nodo2 + w(nodo1,nodo2)
+        nodo1.p = nodo2
+
+
+ini(g,s)
+    for node in g.nodes - s
+        nodo.p = nil
+        nodo.d = inf
+
+    s.p = nil
+    s.d = 0
+
+
+bellman-ford(g,s,w)
+    ini(g,s)
+
+    for i = 1 to g.nodes - 1
+        for each (nodo1,nodo2) in g.edges
+            relax(nodo1,nodo2,w)
+
+    for each(nodo1,nodo2) in g.edges
+        if(nodo1.d > nodo2 + w(nodo1,nodo2)
+            return false
+
+    return true

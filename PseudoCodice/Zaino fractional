@@ -1,0 +1,27 @@
+
+
+fZaino(w,v,f,capacity)
+    numItems = v.length
+
+    profit = 0
+    c = capacity
+
+    for i = 0 to numItems
+        f[i] = 0.0
+
+    k = 1
+
+    while k <= numItems and c > 0.0
+
+        if w[k] <= c
+            f[k] = 1.0
+            c = c - weight[k]
+
+        else
+            f[k] = c / weight[k]
+            c = 0.0
+        profit = profit + f[k] * v[k]
+
+        k++
+
+    return profit

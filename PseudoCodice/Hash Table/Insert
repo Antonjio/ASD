@@ -1,0 +1,17 @@
+
+
+insert(hash, element)
+    size = length(hash)
+    i = 0
+
+    while i < size
+        index = h(element,i)
+
+        if hash[index] == NIL // nel caso in cui nella hash si elimini mettendo un carattere come '#' allora c'è da verificare questa cosa
+            hash[index] = element
+            return index
+        else if hash[index] == element
+            return NIL
+        i++
+
+    return overflow

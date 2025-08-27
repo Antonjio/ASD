@@ -1,0 +1,20 @@
+
+
+delete(hash, element)
+    size = length(hash)
+    i = 0
+    index = h(element, i)
+
+    while i < size
+
+        if hash[index] == NIL
+            return "not found"
+
+        if hash[index] == element
+            hash[index] = '#'
+            return deleted element
+
+        i++
+        index = h(element,i)
+
+    return NIL

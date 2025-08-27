@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/codice.dir/main.cpp.o -o codice 
